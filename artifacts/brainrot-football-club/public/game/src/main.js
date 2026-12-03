@@ -908,6 +908,12 @@ let luckBoostMultiplier = 1;
   }
 const luck6Btn=document.getElementById('luck-6-btn');
 const luck8Btn=document.getElementById('luck-8-btn');
+const luck15Btn=luck8Btn?luck8Btn.cloneNode(true):null;
+  if(luck15Btn){
+    luck15Btn.id='luck-15-btn';
+    luck15Btn.textContent='15× Luck';
+    luck8Btn.insertAdjacentElement('afterend',luck15Btn);
+  }
 const codeCreateInput=document.getElementById('code-create-input');
 const codeLimitInput=document.getElementById('code-limit-input');
 const codeCreateBtn=document.getElementById('code-create-btn');
@@ -970,6 +976,13 @@ if(luck8Btn)luck8Btn.onclick=()=>{
   }
   activateLuckBoost(8);
 };
+  if(luck15Btn)luck15Btn.onclick=()=>{
+    if(pwInput.value.trim()!==ADMIN_PW){
+      statusEl.textContent='❌ Falsches Passwort.';
+      return;
+    }
+    activateLuckBoost(15);
+  };
   setInterval(()=>{
   const until=parseInt(localStorage.getItem('luck-boost-until')||'0');
   const mult=parseInt(localStorage.getItem('luck-boost-mult')||'1');
@@ -980,9 +993,11 @@ if(luck8Btn)luck8Btn.onclick=()=>{
 
     if(luck6Btn)luck6Btn.textContent=mult===6?`6× Luck — ${time}`:'6× Luck';
     if(luck8Btn)luck8Btn.textContent=mult===8?`8× Luck — ${time}`:'8× Luck';
+    if(luck15Btn)luck15Btn.textContent=mult===15?`15× Luck — ${time}`:'15× Luck';
   }else{
     if(luck6Btn)luck6Btn.textContent='6× Luck';
     if(luck8Btn)luck8Btn.textContent='8× Luck';
+    if(luck15Btn)luck15Btn.textContent='15× Luck';
   }
 },1000);
   if (boostBtn) {
